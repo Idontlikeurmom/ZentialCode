@@ -16,7 +16,7 @@ permissions:
 
 env:
   OPENCODE_CHANNEL: prod
-  LARPCODE_UPDATE_URL: https://github.com/${{ github.repository }}/releases/latest/download/LarpCode-Setup.exe
+  LARPCODE_UPDATE_URL: https://github.com/${{ github.repository }}/releases/latest/download/ZentialCode-Setup.exe
 
 jobs:
   # Standalone CLI for Linux x64 and arm64 (glibc), which covers Arch Linux
@@ -25,7 +25,7 @@ jobs:
   # binaries into cli.json and SHA256SUMS via script/release-assets.ts.
   build-linux-cli:
     name: build-linux-cli (${{ matrix.arch }})
-    if: github.repository == 'Tazmyan/LarpCode'
+    if: github.repository == 'Idontlikeurmom/ZentialCode'
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
@@ -103,7 +103,7 @@ jobs:
   build:
     name: build
     needs: build-linux-cli
-    if: github.repository == 'Tazmyan/LarpCode'
+    if: github.repository == 'Idontlikeurmom/ZentialCode'
     runs-on: windows-latest
     timeout-minutes: 60
     outputs:
@@ -220,7 +220,7 @@ jobs:
   publish:
     name: publish
     needs: build
-    if: github.repository == 'Tazmyan/LarpCode' && github.ref_type == 'tag'
+    if: github.repository == 'Idontlikeurmom/ZentialCode' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -240,18 +240,18 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: LarpCode ${{ needs.build.outputs.version }}
+          name: ZentialCode ${{ needs.build.outputs.version }}
           draft: true
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |
-            dist/release/LarpCode-Setup.exe
+            dist/release/ZentialCode-Setup.exe
             dist/release/larpcode.exe
             dist/release/larpcode-linux-x64
             dist/release/larpcode-linux-arm64
             dist/release/install-cli.ps1
             dist/release/install-cli.sh
             dist/release/cli.json
-            dist/release/LarpCode-${{ needs.build.outputs.version }}-source.zip
+            dist/release/ZentialCode-${{ needs.build.outputs.version }}-source.zip
             dist/release/update.json
             dist/release/SHA256SUMS
