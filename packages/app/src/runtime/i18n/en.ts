@@ -15,7 +15,7 @@ export const dict = {
   "voice.captions.hide": "Hide captions",
   "voice.connecting": "Connecting…",
   "voice.you": "You:",
-  "voice.assistant": "ZentialCode:",
+  "voice.assistant": "Zential:",
   "voice.failure.unavailable": "Voice calls need an OpenAI API key on this server.",
   "voice.failure.microphone": "Microphone access is required to call.",
   "voice.failure.dropped": "The call disconnected.",
