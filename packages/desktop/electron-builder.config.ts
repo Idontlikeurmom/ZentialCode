@@ -13,7 +13,7 @@ const packageDir = path.dirname(fileURLToPath(import.meta.url))
 
 // The Electron 42 packaging update briefly installed Linux launchers/icons under
 // "opencode-desktop". Keep that hidden desktop entry around so existing GNOME/KDE
-// pins still resolve. LarpCode now uses its own app id, so this legacy entry only
+// pins still resolve. ZentialCode now uses its own app id, so this legacy entry only
 // keeps an old upstream launcher hidden instead of breaking desktop integration.
 const legacyDesktopEntry = path.join(packageDir, "resources", "linux", "opencode-desktop.desktop")
 
@@ -34,7 +34,7 @@ const metainfoFpm = (appId: string) =>
 const previewCompressionFpm = (target: "deb" | "rpm") => [`--${target}-compression-level`, "1"]
 
 function resolveChannel() {
-  const raw = process.env.OPENCODE_CHANNEL
+  const raw = process.env.ZENTIALCODE_CHANNEL
 
   if (raw === "dev" || raw === "beta" || raw === "prod") return raw
 
@@ -43,12 +43,12 @@ function resolveChannel() {
   return "dev"
 }
 
-// The build/pack scripts set OPENCODE_VERSION from Script.version. Read the
+// The build/pack scripts set ZENTIALCODE_VERSION from Script.version. Read the
 // repo-root VERSION when electron-builder is invoked directly so packaged
 // metadata never falls back to the workspace package version. Preview build
 // numbers are artifact metadata only and never become the packaged version.
 function resolveVersion(): string | undefined {
-  const env = process.env.OPENCODE_VERSION?.trim()
+  const env = process.env.ZENTIALCODE_VERSION?.trim()
   if (env && !env.startsWith("0.0.0-")) return env
 
   try {
@@ -61,14 +61,14 @@ function resolveVersion(): string | undefined {
 }
 
 const APP_IDS = {
-  dev: "ai.larpcode.desktop.dev",
-  beta: "ai.larpcode.desktop.beta",
-  prod: "ai.larpcode.desktop",
+  dev: "ai.zentialcode.desktop.dev",
+  beta: "ai.zentialcode.desktop.beta",
+  prod: "ai.zentialcode.desktop",
 } as const
 
 // libappimage (used by AppImageLauncher) resolves the .desktop entry inside an
 // AppImage by globbing `*.desktop` at the squashfs root. If the main
-// executable itself ends in `.desktop` (prod appId `ai.larpcode.desktop`), the
+// executable itself ends in `.desktop` (prod appId `ai.zentialcode.desktop`), the
 // ELF binary matches the glob and is parsed as a desktop entry, so
 // integration fails with `Malformed desktop entry: Unexpected char '\x7f' at 0`
 // (0x7F is the first byte of the ELF magic).
@@ -86,17 +86,17 @@ const getBase = (appId: string): Configuration => {
   const desktopName = `${appId}.desktop`
 
   return {
-    artifactName: "larpcode-desktop-${os}-${arch}.${ext}",
+    artifactName: "zentialcode-desktop-${os}-${arch}.${ext}",
     directories: {
       output: "dist",
       buildResources: "resources",
     },
     // Linux launchers are .desktop files, so this is the desktop file name,
-    // not just the app id. For prod, app id "ai.larpcode.desktop" becomes
-    // "ai.larpcode.desktop.desktop".
+    // not just the app id. For prod, app id "ai.zentialcode.desktop" becomes
+    // "ai.zentialcode.desktop.desktop".
     // https://developer.gnome.org/documentation/guidelines/maintainer/integrating.html
     // https://www.electron.build/docs/linux/
-    // Release builds take their version from OPENCODE_VERSION / VERSION instead of rewriting package.json.
+    // Release builds take their version from ZENTIALCODE_VERSION / VERSION instead of rewriting package.json.
     extraMetadata: (() => {
       const version = resolveVersion()
 
@@ -213,7 +213,7 @@ const getBase = (appId: string): Configuration => {
       target: ["dmg", "zip"],
     },
     protocols: {
-      name: "LarpCode",
+      name: "ZentialCode",
       schemes: ["opencode"],
     },
     win: {
@@ -233,7 +233,7 @@ const getBase = (appId: string): Configuration => {
       category: "Development",
       executableName: linuxExecutableName(appId),
       // Derive the installed `.desktop` filename from `desktopName`
-      // (`ai.larpcode.desktop.desktop` for prod) instead of `executableName`,
+      // (`ai.zentialcode.desktop.desktop` for prod) instead of `executableName`,
       // so window association is unaffected by the executable rename above.
       syncDesktopName: true,
       desktop: {
@@ -258,10 +258,10 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "LarpCode Dev",
+        productName: "ZentialCode Dev",
         publish: {
           provider: "generic",
-          url: "https://github.com/Tazmyan/LarpCode/releases/latest/download/",
+          url: "https://github.com/Tazmyan/ZentialCode/releases/latest/download/",
           channel: "latest",
         },
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
@@ -276,11 +276,11 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "LarpCode Beta",
-        protocols: { name: "LarpCode Beta", schemes: ["opencode"] },
+        productName: "ZentialCode Beta",
+        protocols: { name: "ZentialCode Beta", schemes: ["opencode"] },
         publish: {
           provider: "generic",
-          url: "https://github.com/Tazmyan/LarpCode/releases/latest/download/",
+          url: "https://github.com/Tazmyan/ZentialCode/releases/latest/download/",
           channel: "latest",
         },
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
@@ -295,11 +295,11 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "LarpCode",
-        protocols: { name: "LarpCode", schemes: ["opencode"] },
+        productName: "ZentialCode",
+        protocols: { name: "ZentialCode", schemes: ["opencode"] },
         publish: {
           provider: "generic",
-          url: "https://github.com/Tazmyan/LarpCode/releases/latest/download/",
+          url: "https://github.com/Tazmyan/ZentialCode/releases/latest/download/",
           channel: "latest",
         },
         deb: { fpm: [metainfoFpm(appId), legacyDesktopEntryFpm] },
