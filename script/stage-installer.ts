@@ -3,7 +3,7 @@
 // Setup. Called by .github/workflows/release.yml after the CLI and desktop
 // builds finish; also usable locally.
 //
-// Layout produced (matches installer/LarpCode-Setup.iss):
+// Layout produced (matches installer/ZentialCode-Setup.iss):
 //   installer/app/electron/electron.exe
 //   installer/app/desktop-pkg/{package.json,out,resources,node_modules}
 //   installer/app/shortcuts/{ZentialCode.vbs,zentialcode.cmd,larpcode.cmd (compatibility alias)}
@@ -177,5 +177,5 @@ const iscc = (await Promise.all(isccCandidates.map(async (file) => ((await exist
 )
 if (!iscc) throw new Error("ISCC.exe not found; install Inno Setup 6 or set ISCC")
 
-await $`${iscc} /DAppVersion=${version} ${path.join("installer", "LarpCode-Setup.iss")}`
+await $`${iscc} /DAppVersion=${version} ${path.join("installer", "ZentialCode-Setup.iss")}`
 console.log(`installer written to installer/dist/ZentialCode-Setup.exe`)
