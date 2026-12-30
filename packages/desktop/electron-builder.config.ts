@@ -61,14 +61,14 @@ function resolveVersion(): string | undefined {
 }
 
 const APP_IDS = {
-  dev: "ai.zentialcode.desktop.dev",
-  beta: "ai.zentialcode.desktop.beta",
-  prod: "ai.zentialcode.desktop",
+  dev: "ai.larpcode.desktop.dev",
+  beta: "ai.larpcode.desktop.beta",
+  prod: "ai.larpcode.desktop",
 } as const
 
 // libappimage (used by AppImageLauncher) resolves the .desktop entry inside an
 // AppImage by globbing `*.desktop` at the squashfs root. If the main
-// executable itself ends in `.desktop` (prod appId `ai.zentialcode.desktop`), the
+// executable itself ends in `.desktop` (prod appId `ai.larpcode.desktop`), the
 // ELF binary matches the glob and is parsed as a desktop entry, so
 // integration fails with `Malformed desktop entry: Unexpected char '\x7f' at 0`
 // (0x7F is the first byte of the ELF magic).
@@ -92,8 +92,8 @@ const getBase = (appId: string): Configuration => {
       buildResources: "resources",
     },
     // Linux launchers are .desktop files, so this is the desktop file name,
-    // not just the app id. For prod, app id "ai.zentialcode.desktop" becomes
-    // "ai.zentialcode.desktop.desktop".
+    // not just the app id. For prod, app id "ai.larpcode.desktop" becomes
+    // "ai.larpcode.desktop.desktop".
     // https://developer.gnome.org/documentation/guidelines/maintainer/integrating.html
     // https://www.electron.build/docs/linux/
     // Release builds take their version from OPENCODE_VERSION / VERSION instead of rewriting package.json.
@@ -233,7 +233,7 @@ const getBase = (appId: string): Configuration => {
       category: "Development",
       executableName: linuxExecutableName(appId),
       // Derive the installed `.desktop` filename from `desktopName`
-      // (`ai.zentialcode.desktop.desktop` for prod) instead of `executableName`,
+      // (`ai.larpcode.desktop.desktop` for prod) instead of `executableName`,
       // so window association is unaffected by the executable rename above.
       syncDesktopName: true,
       desktop: {
