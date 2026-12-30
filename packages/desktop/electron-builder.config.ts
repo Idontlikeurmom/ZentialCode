@@ -13,7 +13,7 @@ const packageDir = path.dirname(fileURLToPath(import.meta.url))
 
 // The Electron 42 packaging update briefly installed Linux launchers/icons under
 // "opencode-desktop". Keep that hidden desktop entry around so existing GNOME/KDE
-// pins still resolve. LarpCode now uses its own app id, so this legacy entry only
+// pins still resolve. ZentialCode retains its legacy app id for profile compatibility, so this legacy entry only
 // keeps an old upstream launcher hidden instead of breaking desktop integration.
 const legacyDesktopEntry = path.join(packageDir, "resources", "linux", "opencode-desktop.desktop")
 
@@ -86,7 +86,7 @@ const getBase = (appId: string): Configuration => {
   const desktopName = `${appId}.desktop`
 
   return {
-    artifactName: "larpcode-desktop-${os}-${arch}.${ext}",
+    artifactName: "zentialcode-desktop-${os}-${arch}.${ext}",
     directories: {
       output: "dist",
       buildResources: "resources",
@@ -213,7 +213,7 @@ const getBase = (appId: string): Configuration => {
       target: ["dmg", "zip"],
     },
     protocols: {
-      name: "LarpCode",
+      name: "ZentialCode",
       schemes: ["opencode"],
     },
     win: {
@@ -258,10 +258,10 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "LarpCode Dev",
+        productName: "ZentialCode Dev",
         publish: {
           provider: "generic",
-          url: "https://github.com/Tazmyan/LarpCode/releases/latest/download/",
+          url: "https://github.com/Idontlikeurmom/ZentialCode/releases/latest/download/",
           channel: "latest",
         },
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
@@ -276,11 +276,11 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "LarpCode Beta",
-        protocols: { name: "LarpCode Beta", schemes: ["opencode"] },
+        productName: "ZentialCode Beta",
+        protocols: { name: "ZentialCode Beta", schemes: ["opencode"] },
         publish: {
           provider: "generic",
-          url: "https://github.com/Tazmyan/LarpCode/releases/latest/download/",
+          url: "https://github.com/Idontlikeurmom/ZentialCode/releases/latest/download/",
           channel: "latest",
         },
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
@@ -295,11 +295,11 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "LarpCode",
-        protocols: { name: "LarpCode", schemes: ["opencode"] },
+        productName: "ZentialCode",
+        protocols: { name: "ZentialCode", schemes: ["opencode"] },
         publish: {
           provider: "generic",
-          url: "https://github.com/Tazmyan/LarpCode/releases/latest/download/",
+          url: "https://github.com/Idontlikeurmom/ZentialCode/releases/latest/download/",
           channel: "latest",
         },
         deb: { fpm: [metainfoFpm(appId), legacyDesktopEntryFpm] },

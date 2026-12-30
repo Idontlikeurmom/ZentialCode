@@ -7,6 +7,7 @@
   "bin": {
     "opencode": "./bin/opencode.cjs",
     "opencode2": "./bin/opencode2.cjs",
+    "zentialcode": "./bin/zentialcode.cjs",
     "larpcode": "./bin/larpcode.cjs"
   },
   "files": [
@@ -85,7 +86,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/Idontlikeurmom/ZentialCode.git",
     "directory": "packages/cli"
   }
 }

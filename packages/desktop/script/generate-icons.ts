@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
-// Regenerates every committed LarpCode icon from the single 1024px mark in
-// packages/ui/src/assets/brand/larpcode-mark.svg:
+// Regenerates every committed ZentialCode icon from the single 1024px mark in
+// packages/ui/src/assets/brand/zentialcode-mark.svg:
 //
 //   bun run script/generate-icons.ts
 //
@@ -10,7 +10,7 @@
 //
 // The generated files are committed, so packaging never needs these devDependencies.
 
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises"
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { Icns, IcnsImage } from "@fiahfy/icns"
@@ -20,9 +20,10 @@ import sharp from "sharp"
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 const desktopDir = path.resolve(scriptDir, "..")
 const repoDir = path.resolve(desktopDir, "../..")
-const sourcePath = path.join(repoDir, "packages/ui/src/assets/brand/larpcode-mark.svg")
+const sourcePath = path.join(repoDir, "packages/ui/src/assets/brand/zentialcode-mark.svg")
 const desktopIconsDir = path.join(desktopDir, "icons")
 const faviconDir = path.join(repoDir, "packages/ui/src/assets/favicon")
+const appPublicDir = path.join(repoDir, "packages/app/public")
 
 const channels = ["dev", "beta", "prod"] as const
 const background = "#17181C"
@@ -188,8 +189,8 @@ await emit(
   path.join(faviconDir, "site.webmanifest"),
   `${JSON.stringify(
     {
-      name: "LarpCode",
-      short_name: "LarpCode",
+      name: "ZentialCode",
+      short_name: "ZentialCode",
       id: "/",
       start_url: "/",
       scope: "/",
@@ -216,4 +217,19 @@ await emit(
   )}\n`,
 )
 
-console.log(`Generated LarpCode icons from ${path.relative(repoDir, sourcePath)}`)
+// Keep the app's public directory in sync with the generated UI favicon set.
+await mkdir(appPublicDir, { recursive: true })
+for (const name of [
+  "favicon.svg",
+  "favicon-v3.svg",
+  "favicon.ico",
+  "favicon-v3.ico",
+  "favicon-96x96.png",
+  "favicon-96x96-v3.png",
+  "apple-touch-icon.png",
+  "apple-touch-icon-v3.png",
+]) {
+  await cp(path.join(faviconDir, name), path.join(appPublicDir, name))
+}
+
+console.log(`Generated ZentialCode icons from ${path.relative(repoDir, sourcePath)}`)

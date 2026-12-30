@@ -4,10 +4,9 @@
   "version": "2.3.0",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://opencode.ai",
+  "homepage": "https://github.com/Idontlikeurmom/ZentialCode",
   "author": {
-    "name": "OpenCode",
-    "email": "hello@opencode.ai"
+    "name": "ZentialCode contributors"
   },
   "scripts": {
     "typecheck": "bun check --no-script -b",

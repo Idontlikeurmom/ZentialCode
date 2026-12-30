@@ -1,29 +1,29 @@
-; LarpCode one-click installer. Bundles the Electron runtime, the desktop app,
+; ZentialCode one-click installer. Bundles the Electron runtime, the desktop app,
 ; shortcuts, portable Tor (tor.exe + geoip under {app}\deps\tor\), curl-impersonate,
 ; and the app-scoped WARP helpers (wireproxy + wgcf + usque under {app}\deps\warp\).
 ;
 ; One double-click, done. No separate OpenCode install is required: the app
 ; ships its own Electron bundle. The installer adds {app}\shortcuts to the
-; per-user PATH so `larpcode` works in new terminals. Tor, wireproxy, wgcf, and
+; per-user PATH so `zentialcode` works in new terminals. Tor, wireproxy, wgcf, and
 ; usque are launched on demand by the sidecar and stop with the app; the app's
 ; Network settings own egress selection and rotation.
 ;
-; Build with:  "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" LarpCode-Setup.iss
-; Output:      dist\LarpCode-Setup.exe
+; Build with:  "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" ZentialCode-Setup.iss
+; Output:      dist\ZentialCode-Setup.exe
 
-#define AppName       "LarpCode"
+#define AppName       "ZentialCode"
 ; AppVersion: injected by the release workflow via ISCC `/DAppVersion=1.1.0`
 ; so Add/Remove Programs and the file VersionInfo match the GitHub release tag
 ; (`v1.1.0`). The fallback covers local builds that never set it.
 #ifndef AppVersion
   #define AppVersion "1.1.0"
 #endif
-#define AppPublisher  "Tazmyan"
-#define AppURL        "https://github.com/Tazmyan/LarpCode"
+#define AppPublisher  "ZentialCode"
+#define AppURL        "https://github.com/Idontlikeurmom/ZentialCode"
 ; The primary launcher is the direct-launch .vbs (fast path: ~5s to window).
 ; The in-app Reset/Rotate action runs the reset in-process; no separate reset
 ; shortcut is installed.
-#define AppExeName        "LarpCode.vbs"
+#define AppExeName        "ZentialCode.vbs"
 #define AppIconFile       "desktop-pkg\resources\icons\icon.ico"
 
 [Setup]
@@ -36,7 +36,7 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 ; VersionInfo* drive the file's Properties->Details fields and the string
 ; antivirus / EDR consoles surface. Mirroring AppVersion means an operator can
-; right-click an on-disk LarpCode-Setup.exe and see the exact release tag
+; right-click an on-disk ZentialCode-Setup.exe and see the exact release tag
 ; without opening the repository. VersionInfoVersion must be <= 4 dot-separated
 ; integers; a "YYYY.MM.DD" or "YYYY.MM.DD.N" bump both qualify.
 VersionInfoVersion={#AppVersion}
@@ -46,8 +46,9 @@ VersionInfoCompany={#AppPublisher}
 AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
 AppSupportURL={#AppURL}
-DefaultDirName={autopf}\LarpCode
-DefaultGroupName=LarpCode
+DefaultDirName={autopf}\ZentialCode
+UsePreviousAppDir=yes
+DefaultGroupName=ZentialCode
 DisableProgramGroupPage=yes
 DisableDirPage=yes
 DisableReadyPage=no
@@ -57,18 +58,18 @@ DisableReadyPage=no
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 OutputDir=dist
-OutputBaseFilename=LarpCode-Setup
+OutputBaseFilename=ZentialCode-Setup
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-UninstallDisplayName=LarpCode
+UninstallDisplayName=ZentialCode
 UninstallDisplayIcon={app}\{#AppIconFile}
 SetupIconFile=app\{#AppIconFile}
 AllowNoIcons=yes
 SetupLogging=yes
-; The CLI launcher folder is added to the per-user PATH in [Code], so `larpcode`
+; The CLI launcher folder is added to the per-user PATH in [Code], so `zentialcode`
 ; works in new terminals like `opencode`. ChangesEnvironment makes Inno notify
 ; the shell about the updated environment.
 ChangesEnvironment=yes
@@ -155,33 +156,33 @@ Source: "deps\tor\pt_config.json"; DestDir: "{app}\deps\tor"; Flags: ignoreversi
 ; rather than Bun's fixed BoringSSL fingerprint. Cloudflare's Bot Management
 ; buckets by JA3/JA4; without this binary the route still works but Cloudflare
 ; sees one invariant client. Lands under {app}\deps\impersonate\ which
-; larpcode-impersonate-fetch.ts walks up from process.execPath to find.
+; zentialcode-impersonate-fetch.ts walks up from process.execPath to find.
 
 [Icons]
 ; Primary shortcut - fast direct-launch of Electron, ~5s to window.
-Name: "{group}\LarpCode"; Filename: "{app}\shortcuts\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#AppIconFile}"; Comment: "Launch LarpCode"; AppUserModelID: "ai.larpcode.desktop"
+Name: "{group}\ZentialCode"; Filename: "{app}\shortcuts\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#AppIconFile}"; Comment: "Launch ZentialCode"; AppUserModelID: "ai.larpcode.desktop"
 ; Command-line launcher for the CLI bundled inside the app. cmd /k keeps the
-; window open after the TUI exits. larpcode.cmd points XDG at LarpCode's private
+; window open after the TUI exits. zentialcode.cmd points XDG at ZentialCode's private
 ; roots so this never talks to an installed OpenCode's state. The installer adds
-; {app}\shortcuts to the per-user PATH, so typing `larpcode` works too.
-Name: "{group}\LarpCode CLI"; Filename: "{cmd}"; Parameters: "/k ""{app}\shortcuts\larpcode.cmd"""; WorkingDir: "{%USERPROFILE}"; IconFilename: "{app}\{#AppIconFile}"; Comment: "Open the LarpCode command line"
+; {app}\shortcuts to the per-user PATH, so typing `zentialcode` works too.
+Name: "{group}\ZentialCode CLI"; Filename: "{cmd}"; Parameters: "/k ""{app}\shortcuts\zentialcode.cmd"""; WorkingDir: "{%USERPROFILE}"; IconFilename: "{app}\{#AppIconFile}"; Comment: "Open the ZentialCode command line"
 ; The usage reset action lives inside the app; this build installs no separate
 ; reset shortcut.
-Name: "{group}\Uninstall LarpCode"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\LarpCode"; Filename: "{app}\shortcuts\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#AppIconFile}"; Tasks: desktopicon; AppUserModelID: "ai.larpcode.desktop"
+Name: "{group}\Uninstall ZentialCode"; Filename: "{uninstallexe}"
+Name: "{autodesktop}\ZentialCode"; Filename: "{app}\shortcuts\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#AppIconFile}"; Tasks: desktopicon; AppUserModelID: "ai.larpcode.desktop"
 
 [Run]
 ; Egress is app-scoped: the sidecar launches the bundled Tor, wireproxy, wgcf,
-; and usque from {app}\deps on demand and stops them when LarpCode closes. Network
+; and usque from {app}\deps on demand and stops them when ZentialCode closes. Network
 ; mode (Direct by default) is chosen in Settings > Network; there is no
 ; install-time init or system-wide WARP service.
 ;
 ; Older installers may have silently installed Cloudflare WARP at this step
 ; and called `warp-cli registration new` / `connect`. Upgrading keeps whatever
-; WARP the user already has; nothing here removes it, and LarpCode never uses
+; WARP the user already has; nothing here removes it, and ZentialCode never uses
 ; it.
 
-; Open LarpCode at the end so the user sees it working immediately. The
+; Open ZentialCode at the end so the user sees it working immediately. The
 ; shortcut launches the bundled Electron + desktop-pkg under {app}.
 ;
 ; Two entries, one of which fires per run:
@@ -198,7 +199,7 @@ Name: "{autodesktop}\LarpCode"; Filename: "{app}\shortcuts\{#AppExeName}"; Worki
 ; (PrivilegesRequired=lowest), but keeping the flag means a user who
 ; overrides to an elevated install still launches the app under their own
 ; profile (%APPDATA%, %USERPROFILE%, HKCU) instead of the elevated token.
-Filename: "{app}\shortcuts\{#AppExeName}"; Description: "Launch LarpCode now"; WorkingDir: "{app}"; Flags: postinstall nowait shellexec skipifsilent runasoriginaluser
+Filename: "{app}\shortcuts\{#AppExeName}"; Description: "Launch ZentialCode now"; WorkingDir: "{app}"; Flags: postinstall nowait shellexec skipifsilent runasoriginaluser
 Filename: "{app}\shortcuts\{#AppExeName}"; WorkingDir: "{app}"; Flags: nowait shellexec runasoriginaluser; Check: WizardSilent
 
 [UninstallRun]
@@ -208,7 +209,7 @@ Filename: "{app}\shortcuts\{#AppExeName}"; WorkingDir: "{app}"; Flags: nowait sh
 
 [Code]
 // Per-user PATH. The CLI launcher lives in {app}\shortcuts, next to the
-// bundled opencode-cli.exe, so adding that one folder makes `larpcode` resolve
+// bundled opencode-cli.exe, so adding that one folder makes `zentialcode` resolve
 // in cmd, PowerShell and Windows Terminal without touching an OpenCode install.
 // Inno has no built-in PATH helper, so read and rewrite HKCU\Environment\Path.
 // Matching is case-insensitive and exact-segment, which avoids adding the same
@@ -308,7 +309,7 @@ end;
 // .exe while the app is open) failed with:
 //
 //   Error 5: DeleteFile failed
-//   C:\Program Files\LarpCode\desktop-pkg\resources\opencode-cli.exe
+//   C:\Program Files\ZentialCode\desktop-pkg\resources\opencode-cli.exe
 //   Access is denied.
 //
 // Auto-updates (/SILENT /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS) don't hit
@@ -327,7 +328,7 @@ begin
     // killed the upstream OpenCode sidecar (opencode-cli.exe) and unrelated
     // Electron apps. The sidecar, its Electron host, and the bundled egress
     // helpers hold the files [Files] needs to replace.
-    StopScript := ExpandConstant('{tmp}\larpcode-stop.ps1');
+    StopScript := ExpandConstant('{tmp}\zentialcode-stop.ps1');
     SaveStringToFile(StopScript,
       'Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -and $_.ExecutablePath.StartsWith("' +
       ExpandConstant('{app}') + '", [StringComparison]::OrdinalIgnoreCase) } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }' + #13#10,
