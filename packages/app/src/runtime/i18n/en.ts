@@ -492,7 +492,7 @@ export const dict = {
   "server.connect.pair.link": "Run this command on the server's computer to get a pairing link and QR code.",
   "server.connect.scan": "Scan QR code",
   "server.connect.scan.description": "Point your camera at the QR code shown by opencode pair.",
-  "server.connect.scan.invalid": "This is not an ZentialCode pairing code. Scan the code shown by opencode pair.",
+  "server.connect.scan.invalid": "This is not a ZentialCode pairing code. Scan the code shown by opencode pair.",
   "server.connect.scan.failed": "This browser could not read the QR code. Enter your connection details manually.",
   "server.connect.link.expired": "This pairing link expired or was already used. Run opencode pair to get a new one.",
   "server.connect.link.unreachable":
@@ -584,7 +584,7 @@ export const dict = {
   "error.page.action.updateTo": "Update to {{version}}",
   "error.page.circular": "[Circular]",
   "error.page.report.prefix":
-    "If this looks like an ZentialCode-specific issue, report it on Discord. Otherwise send it upstream to the ZentialCode team",
+    "If this looks like a ZentialCode-specific issue, report it on Discord. Otherwise send it upstream to the ZentialCode team",
   "error.page.report.discord": "on Discord",
   "error.page.version": "Version: {{version}}",
 
