@@ -46,7 +46,7 @@ VersionInfoCompany={#AppPublisher}
 AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
 AppSupportURL={#AppURL}
-DefaultDirName={autopf}\ZentialCode
+DefaultDirName={autopf}\LarpCode
 DefaultGroupName=ZentialCode
 DisableProgramGroupPage=yes
 DisableDirPage=yes
@@ -159,7 +159,7 @@ Source: "deps\tor\pt_config.json"; DestDir: "{app}\deps\tor"; Flags: ignoreversi
 
 [Icons]
 ; Primary shortcut - fast direct-launch of Electron, ~5s to window.
-Name: "{group}\ZentialCode"; Filename: "{app}\shortcuts\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#AppIconFile}"; Comment: "Launch ZentialCode"; AppUserModelID: "ai.zentialcode.desktop"
+Name: "{group}\ZentialCode"; Filename: "{app}\shortcuts\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#AppIconFile}"; Comment: "Launch ZentialCode"; AppUserModelID: "ai.larpcode.desktop"
 ; Command-line launcher for the CLI bundled inside the app. cmd /k keeps the
 ; window open after the TUI exits. zentialcode.cmd points XDG at ZentialCode's private
 ; roots so this never talks to an installed OpenCode's state. The installer adds
@@ -168,7 +168,7 @@ Name: "{group}\ZentialCode CLI"; Filename: "{cmd}"; Parameters: "/k ""{app}\shor
 ; The usage reset action lives inside the app; this build installs no separate
 ; reset shortcut.
 Name: "{group}\Uninstall ZentialCode"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\ZentialCode"; Filename: "{app}\shortcuts\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#AppIconFile}"; Tasks: desktopicon; AppUserModelID: "ai.zentialcode.desktop"
+Name: "{autodesktop}\ZentialCode"; Filename: "{app}\shortcuts\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#AppIconFile}"; Tasks: desktopicon; AppUserModelID: "ai.larpcode.desktop"
 
 [Run]
 ; Egress is app-scoped: the sidecar launches the bundled Tor, wireproxy, wgcf,
