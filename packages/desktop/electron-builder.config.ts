@@ -34,7 +34,7 @@ const metainfoFpm = (appId: string) =>
 const previewCompressionFpm = (target: "deb" | "rpm") => [`--${target}-compression-level`, "1"]
 
 function resolveChannel() {
-  const raw = process.env.ZENTIALCODE_CHANNEL
+  const raw = process.env.OPENCODE_CHANNEL
 
   if (raw === "dev" || raw === "beta" || raw === "prod") return raw
 
@@ -43,12 +43,12 @@ function resolveChannel() {
   return "dev"
 }
 
-// The build/pack scripts set ZENTIALCODE_VERSION from Script.version. Read the
+// The build/pack scripts set OPENCODE_VERSION from Script.version. Read the
 // repo-root VERSION when electron-builder is invoked directly so packaged
 // metadata never falls back to the workspace package version. Preview build
 // numbers are artifact metadata only and never become the packaged version.
 function resolveVersion(): string | undefined {
-  const env = process.env.ZENTIALCODE_VERSION?.trim()
+  const env = process.env.OPENCODE_VERSION?.trim()
   if (env && !env.startsWith("0.0.0-")) return env
 
   try {
@@ -96,7 +96,7 @@ const getBase = (appId: string): Configuration => {
     // "ai.zentialcode.desktop.desktop".
     // https://developer.gnome.org/documentation/guidelines/maintainer/integrating.html
     // https://www.electron.build/docs/linux/
-    // Release builds take their version from ZENTIALCODE_VERSION / VERSION instead of rewriting package.json.
+    // Release builds take their version from OPENCODE_VERSION / VERSION instead of rewriting package.json.
     extraMetadata: (() => {
       const version = resolveVersion()
 
