@@ -13,7 +13,7 @@ const packageDir = path.dirname(fileURLToPath(import.meta.url))
 
 // The Electron 42 packaging update briefly installed Linux launchers/icons under
 // "opencode-desktop". Keep that hidden desktop entry around so existing GNOME/KDE
-// pins still resolve. ZentialCode now uses its own app id, so this legacy entry only
+// pins still resolve. ZentialCode retains its legacy app id for profile compatibility, so this legacy entry only
 // keeps an old upstream launcher hidden instead of breaking desktop integration.
 const legacyDesktopEntry = path.join(packageDir, "resources", "linux", "opencode-desktop.desktop")
 
@@ -261,7 +261,7 @@ export function getConfig() {
         productName: "ZentialCode Dev",
         publish: {
           provider: "generic",
-          url: "https://github.com/Tazmyan/ZentialCode/releases/latest/download/",
+          url: "https://github.com/Idontlikeurmom/ZentialCode/releases/latest/download/",
           channel: "latest",
         },
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
@@ -280,7 +280,7 @@ export function getConfig() {
         protocols: { name: "ZentialCode Beta", schemes: ["opencode"] },
         publish: {
           provider: "generic",
-          url: "https://github.com/Tazmyan/ZentialCode/releases/latest/download/",
+          url: "https://github.com/Idontlikeurmom/ZentialCode/releases/latest/download/",
           channel: "latest",
         },
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
@@ -299,7 +299,7 @@ export function getConfig() {
         protocols: { name: "ZentialCode", schemes: ["opencode"] },
         publish: {
           provider: "generic",
-          url: "https://github.com/Tazmyan/ZentialCode/releases/latest/download/",
+          url: "https://github.com/Idontlikeurmom/ZentialCode/releases/latest/download/",
           channel: "latest",
         },
         deb: { fpm: [metainfoFpm(appId), legacyDesktopEntryFpm] },
