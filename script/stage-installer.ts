@@ -6,7 +6,7 @@
 // Layout produced (matches installer/LarpCode-Setup.iss):
 //   installer/app/electron/electron.exe
 //   installer/app/desktop-pkg/{package.json,out,resources,node_modules}
-//   installer/app/shortcuts/{LarpCode.vbs,larpcode.cmd}
+//   installer/app/shortcuts/{ZentialCode.vbs,zentialcode.cmd,larpcode.cmd (compatibility alias)}
 //   installer/deps/warp/{wireproxy.exe,wgcf.exe,usque.exe,LICENSE.wireproxy,LICENSE.wgcf,LICENSE.usque}
 //   installer/deps/tor/{tor.exe,geoip,geoip6,lyrebird.exe,conjure-client.exe,pt_config.json}
 //   installer/deps/impersonate/{curl-impersonate.exe,LICENSE}
@@ -102,8 +102,8 @@ await writeFile(
   path.join(pkgDir, "package.json"),
   JSON.stringify(
     {
-      name: "larpcode-desktop",
-      productName: "LarpCode",
+      name: "zentialcode-desktop",
+      productName: "ZentialCode",
       version,
       type: manifest.type ?? "module",
       main: "./out/main/index.js",
@@ -163,7 +163,7 @@ await cp(electronDir, path.join(stage, "electron"), { recursive: true })
 
 await cp("shortcuts", path.join(stage, "shortcuts"), { recursive: true })
 
-console.log(`staged LarpCode ${version} into installer/app`)
+console.log(`staged ZentialCode ${version} into installer/app`)
 
 if (process.env.LARPCODE_SKIP_ISCC === "1") process.exit(0)
 
@@ -178,4 +178,4 @@ const iscc = (await Promise.all(isccCandidates.map(async (file) => ((await exist
 if (!iscc) throw new Error("ISCC.exe not found; install Inno Setup 6 or set ISCC")
 
 await $`${iscc} /DAppVersion=${version} ${path.join("installer", "LarpCode-Setup.iss")}`
-console.log(`installer written to installer/dist/LarpCode-Setup.exe`)
+console.log(`installer written to installer/dist/ZentialCode-Setup.exe`)
