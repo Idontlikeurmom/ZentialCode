@@ -156,6 +156,9 @@ jobs:
           LARPCODE_CLI_DISTRIBUTION: "1"
         run: bun run packages/cli/script/build.ts --single --baseline --skip-install --outdir=dist-cli
 
+      - name: Generate ZentialCode icons
+        run: bun run --cwd packages/desktop generate:icons
+
       - name: Build desktop
         env:
           OPENCODE_VERSION: ${{ steps.version.outputs.version }}
