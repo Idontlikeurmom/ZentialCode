@@ -46,7 +46,8 @@ VersionInfoCompany={#AppPublisher}
 AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
 AppSupportURL={#AppURL}
-DefaultDirName={autopf}\LarpCode
+DefaultDirName={autopf}\ZentialCode
+UsePreviousAppDir=yes
 DefaultGroupName=ZentialCode
 DisableProgramGroupPage=yes
 DisableDirPage=yes
@@ -122,7 +123,7 @@ Type: filesandordirs; Name: "{app}\deps\impersonate"
 ; because runasoriginaluser is set on the post-install [Run] entry; for the
 ; pre-[Files] delete we rely on Inno's ability to reach the invoking user's
 ; dir via {localappdata} even when elevated.
-Type: files; Name: "{localappdata}\ZentialCode\integrity-cache-*.json"
+Type: files; Name: "{localappdata}\LarpCode\integrity-cache-*.json"
 
 [Files]
 Source: "app\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
